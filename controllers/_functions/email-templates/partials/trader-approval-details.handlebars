@@ -1,0 +1,79 @@
+<trader-approval-details>
+    <table cellpadding="5" cellspacing="5">
+        <tbody>
+            <tr>
+                <td><b>SC NUMBER</b></td>
+                <td>:</td>
+                <td>{{contract_number}}</td>
+            </tr>
+            <tr>
+                <td><b>CUSTOMER</b></td>
+                <td>:</td>
+                <td>{{customer}}</td>
+            </tr>
+            <tr>
+                <td><b>PRODUCT</b></td>
+                <td>:</td>
+                <td>{{product}}</td>
+            </tr>
+            <tr>
+                <td><b>WITH +/- ALLOWABLE</b></td>
+                <td>:</td>
+                <td>{{plus_minus_allowable_percent}}</td>
+            </tr>
+            <tr>
+                <td><b>ATW NUMBER</b></td>
+                <td>:</td>
+                <td>{{atw_no}}</td>
+            </tr>
+            <tr>
+                <td><b>QTY DELIVERED W/IN +/-</b></td>
+                <td>:</td>
+                <td>{{qty_delivered_within_plus_minus}}</td>
+            </tr>
+
+            {{#if (isNotEmptyNullOrUndefined excess_contract_number)}}
+            <tr>
+                <td colspan="3">&nbsp;</td>
+            </tr>
+            <tr style="padding-top: 10;">
+                <td colspan="3"><b><i>ADDITIONAL SALES CONTRACT</i></b></td>
+            </tr>
+            <tr>
+                <td><b>SC NUMBER</b></td>
+                <td>:</td>
+                <td>{{excess_contract_number}}</td>
+            </tr>
+            <tr>
+                <td><b>CUSTOMER</b></td>
+                <td>:</td>
+                <td>{{excess_ccustomer}}</td>
+            </tr>
+            <tr>
+                <td><b>PRODUCT</b></td>
+                <td>:</td>
+                <td>{{excess_product}}</td>
+            </tr>
+            <tr>
+                <td><b>WITH +/- ALLOWABLE</b></td>
+                <td>:</td>
+                <td>{{excess_plus_minus_allowable_percent}}</td>
+            </tr>
+            <tr>
+                <td><b>ATW NUMBER</b></td>
+                <td>:</td>
+                <td>{{excess_atw_no}}</td>
+            </tr>
+            <tr>
+                <td><b>QTY DELIVERED W/IN +/-</b></td>
+                <td>:</td>
+                <td>{{excess_qty_delivered_within_plus_minus}}</td>
+            </tr>
+            {{/if}}
+
+        </tbody>
+    </table>
+    <br />
+
+
+</trader-approval-details>

@@ -1,0 +1,26 @@
+<traderapprovaldetails>
+    Dear <strong>{{atwdetails.approver_name}}</strong>,
+
+    Please approve the purchase order with the following details:
+
+    <strong>SC NUMBER:</strong> {{atwdetails.contract_number }}
+    <strong>CUSTOMER:</strong> {{atwdetails.customer}}
+    <strong>PRODUCT:</strong> {{atwdetails.product}}
+    <strong>WITH +/- ALLOWABLE:</strong> {{atwdetails.plus_minus_allowable_percent}}
+    <strong>ATW NUMBER:</strong> {{atwdetails.atw_no}}
+    <strong>QTY DELIVERED W/IN +/-:</strong> {{atwdetails.qty_delivered_within_plus_minus}}
+    {{#if (isNotEmptyNullOrUndefined atwdetails.excess_sc_number)}}
+    <br />
+    <strong>ADDITIONAL SALES CONTRACT</strong>
+    <strong>SC NUMBER:</strong> {{atwdetails.excess_contract_number }}
+    <strong>CUSTOMER:</strong> {{atwdetails.excess_ccustomer}}
+    <strong>PRODUCT:</strong> {{atwdetails.excess_product}}
+    <strong>WITH +/- ALLOWABLE:</strong> {{atwdetails.excess_plus_minus_allowable_percent}}
+    <strong>ATW NUMBER:</strong> {{atwdetails.excess_atw_no}}
+    <strong>QTY DELIVERED W/IN +/-:</strong> {{atwdetails.excess_qty_delivered_within_plus_minus}}
+    {{/if}}
+
+
+    Regards,
+
+</traderapprovaldetails>

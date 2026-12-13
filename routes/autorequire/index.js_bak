@@ -1,0 +1,25 @@
+var glob = require('glob'),
+    path = require('path');
+
+// const Router = require('express').Router
+
+// module.exports = () => glob
+//     .sync('**/*.js', { cwd: `${__dirname}/` })
+//     .map(filename => {        
+//         if (filename.indexOf('index') > -1) return '';
+//         else {
+//             console.log(filename);
+//             return require(`./${filename}`));
+//         } 
+//     })
+//     .filter(router => Object.getPrototypeOf(router) == Router)
+//     .reduce((rootRouter, router) => rootRouter.use(router), Router())
+
+module.exports = function(app) {
+
+    glob.sync(__dirname + '/**/*.js').forEach(function(file){        
+        const name = path.basename(file);
+        if (name === 'index.js') return;
+        require(path.resolve(file))(app);
+    })
+}

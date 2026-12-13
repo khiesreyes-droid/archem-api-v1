@@ -1,0 +1,391 @@
+<!doctype html>
+<html>
+
+<head>
+        <meta charset="utf-8">
+        <title>A simple, clean, and responsive HTML invoice template</title>
+
+        <style>
+                .invoice-box {
+                        max-width: 650px;
+                        margin: auto;
+                        padding: 30px;
+                        /* border: 1px solid #eee; */
+                        /* box-shadow: 0 0 10px rgba(0, 0, 0, .15); */
+                        font-size: 11px;
+                        line-height: 14px;
+                        font-family: 'Open Sans', 'Helvetica', Helvetica, Arial, sans-serif;
+                        /* color: #555; */
+                }
+
+                .invoice-box table {
+                        width: 100%;
+                        line-height: inherit;
+                        text-align: left;
+                }
+
+                .invoice-box table td {
+                        padding: 1px;
+                        vertical-align: top;
+                }
+
+                .invoice-box table tr td:nth-child(2) {
+                        text-align: right;
+                }
+
+                .invoice-box table tr.top table td {
+                        padding-bottom: 0px;
+                }
+
+                .invoice-box table tr.top table td.title {
+                        font-size: 45px;
+                        line-height: 45px;
+                        color: #333;
+                }
+
+                .invoice-box table tr.information table td {
+                        padding-bottom: 3px;
+                }
+
+                .invoice-box table tr.heading td {
+                        background: #eee;
+                        border-bottom: 1px solid #ddd;
+                        font-weight: bold;
+                }
+
+                .invoice-box table tr.details td {
+                        padding-bottom: 20px;
+                }
+
+                .invoice-box table tr.item td {
+                        border-bottom: 1px solid #eee;
+                }
+
+                .invoice-box table tr.item.last td {
+                        border-bottom: none;
+                }
+
+                .invoice-box table tr.total td:nth-child(2) {
+                        border-top: 2px solid #eee;
+                        font-weight: bold;
+                }
+
+                @media only screen and (max-width: 600px) {
+                        .invoice-box table tr.top table td {
+                                width: 100%;
+                                display: block;
+                                text-align: center;
+                        }
+
+                        .invoice-box table tr.information table td {
+                                width: 100%;
+                                display: block;
+                                text-align: center;
+                        }
+                }
+
+                /** RTL **/
+                .rtl {
+                        direction: rtl;
+                        font-family: Tahoma, 'Helvetica Neue', 'Helvetica', Helvetica, Arial, sans-serif;
+                }
+
+                .rtl table {
+                        text-align: right;
+                }
+
+                .rtl table tr td:nth-child(2) {
+                        text-align: left;
+                }
+
+                .sales-order-header {
+                        font-size: 20px;
+                        font-weight: 700;
+                }
+                .so-no {
+                        font-weight: bold;
+                }
+
+                .border-bottom td {
+                        border-bottom: 3px solid black;
+                } 
+                table.so-table { border-collapse: collapse; }
+
+                td.label {
+                        background: #eee;
+                        /* border-bottom: 1px solid #ddd; */
+                        font-weight: bold;
+                }
+                table.bordered td {
+                        padding-left: 4px;
+                        border: 1px solid black;
+                }
+
+                table.customer-info td:nth-child(1) {
+                        width: 100px;
+                } 
+                table.customer-info td:nth-child(2) {
+                        width: 300px !important;
+                        text-align: left !important;
+                }
+                table.customer-info td:nth-child(3) {
+                        width: 100px !important;
+                        text-align: left !important;
+                } 
+                table.customer-info td:nth-child(4) {
+                        width: 150px !important;
+                        text-align: left !important;
+                } 
+
+                td.table-header-info {
+                        padding-left: 5px !important;
+                        padding-top: 10px !important;
+                        font-size: 13px !important;
+                        font-weight: 700 !important;
+                }
+
+                table.product-info td:nth-child(1) { width: 50% !important; }
+                table.product-info td:nth-child(2) { width: 50% !important; }
+                td.text-center { text-align: center !important; }
+                td.text-left { text-align: left !important;}
+
+                table.table { border-collapse: collapse !important;}
+                table.noborder td { border: 0px !important; } 
+                table.quality-table td { border: 0px !important; }
+                table.quality-table td:nth-child(1) { width: 120px !important; }
+                td.quality-remarks { padding-left: 10px !important; padding-bottom: 15px !important; font-style: italic; }
+                td.quality-remarks > div { min-height: 55px; }
+                tr.product-cell td { padding-top: 10px; padding-bottom: 10px; }
+
+                td.bordered-cell { border: 1px solid black; }
+                td.p-no-margin p { margin: 0px; padding: 2px; }
+
+                table.table-sub-table  { border-collapse: collapse;}
+                table.table-sub-table td { border: 0px !important; }
+                table.table-sub-table td:nth-child(1) { width: 110px }
+                .data-space span { white-space: pre !important;}
+                td.text-bold { font-weight: bold; }
+        </style>
+</head>
+
+<body>
+        <div class="invoice-box">
+                <table cellpadding="0" cellspacing="0">
+                        <tr class="top">
+                                <td colspan="2">
+                                        <table>
+                                                <tr>
+                                                        <td class="title">
+                                                                <img src="http://localhost:4000/media/logos/archemwithword.png" style="width:100%; max-width:180px;">
+                                                        </td>
+
+                                                        <td>
+                                                                <strong>ARCHEMICALS CORP.</strong><br/>
+                                                                Zone 4 Kalye Way Nagmahal Natumolan Tagoloan Misamis Oriental<br/>
+                                                                Tel: (+63) 939 318 5672<br/>
+                                                                VAT REG. TIN 472-922-916-000
+                                                        </td>
+                                                </tr>
+                                        </table>
+                                </td>
+                        </tr>
+
+                        <tr class="information">
+                                <td colspan="2">
+                                        <table class="so-table">
+                                                <tr class="border-bottom">
+                                                        <td class="sales-order-header">
+                                                                SALES ORDER<br> 
+                                                        </td>
+                                                        <td class="so-no">
+                                                                No. SO0621-0024
+                                                        </td>
+                                                </tr>
+                                        </table>
+                                </td>
+                        </tr>
+
+                        <tr>
+                                <td colspan="2" class="table-header-info">CUSTOMER INFORMATION</td>
+                        </tr>
+
+                        <tr>
+                                <td colspan="2">
+                                        <table style="border-collapse: collapse;" class="bordered customer-info">
+                                                <tr>
+                                                        <td class="label">CUSTOMER</td>
+                                                        <td>Pilipinas Shell Petroleum Corp</td>
+                                                        <td class="label">CONTRACT</td>
+                                                        <td>SC0063</td>
+                                                </tr>
+                                                <tr>
+                                                        <td class="label">REPRESENTATIVE</td>
+                                                        <td>Merrie Mariel Veloso</td>
+                                                        <td class="label">ORDER DATE</td>
+                                                        <td>05/19/2021</td>
+                                                </tr>
+                                                <tr>
+                                                        <td class="label">TIN</td>
+                                                        <td>000-164-757-000</td>
+                                                        <td class="label">CONTACT NO.</td>
+                                                        <td>0917 672 7861</td>
+                                                </tr>
+                                                <tr>
+                                                        <td class="label">ADDRESS</td>
+                                                        <td colspan="3">NMIF, 291 Corrales Ext. CDO, Misamis Oriental 9000</td> 
+                                                </tr>
+                                        </table>
+                                </td>
+                        </tr>
+
+                        <tr>
+                                <td class="table-header-info">PRODUCT INFORMATION</td>
+                                <td class="table-header-info text-left">SHIPPING INSTRUCTIONS</td>
+                        </tr>
+                        <tr>
+                                <td style="width: 50%;padding:0px; padding-right: 10px;">
+                                        <table>
+                                                <tr>
+                                                        <td style="padding: 0px">
+                                                                <table style="border-collapse: collapse;" class="bordered product-info">
+                                                                        <tr>
+                                                                                <td class="label">DESCRIPTION</td>
+                                                                                <td class="label text-left">PACKAGING</td>
+                                                                        </tr>
+                                                                        <tr class="product-cell">
+                                                                                <td class="text-center">Coconut Methyl Ester (CME)</td>
+                                                                                <td class="text-center">In Bulk</td>
+                                                                        <tr>
+                                                                                <td colspan="2" class="label">QUANTITY</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td colspan="2" class="text-center">400,000 liters</td>
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td colspan="2" class="label">QUALITY</td> 
+                                                                        </tr>
+                                                                        <tr>
+                                                                                <td colspan="2">
+                                                                                        <table style="border-collapse: collapse;" class="quality-table">
+                                                                                                <tr><td>Appearance</td><td class="text-left">Clear and Bright</td></tr>
+                                                                                                <tr><td>Density @15&deg;C, kg/L:</td><td class="text-left">0.86 - 0.90</td> </tr>
+                                                                                                <tr><td colspan="2" class="quality-remarks">
+                                                                                                        <div>
+                                                                                                        For other quality info, please refer to our Philippine National Specifications (PNS) - CME as attached in GTC from PSPC 
+                                                                                                        </div>
+                                                                                                </td></tr>
+                                                                                        </table>    
+                                                                                </td>
+                                                                        </tr>
+                                                                </table>
+                                                                
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td class="table-header-info">OTHER TERMS</td>
+                                                </tr>
+                                                <tr>
+                                                        <td class="bordered-cell p-no-margin"> 
+                                                                <p><span style="font-size: 10px;">1. Incoterms: Delivered at Terminal</span></p>
+                                                                <p><span style="font-size: 10px;">2. Risk/Title Transfer: Transfers to Buyer as soon as product passes the truck’s flange at the delivery point</span></p>
+                                                                <p><span style="font-size: 10px;">3. Quantity: per truck’s DOST calibrated marking in liters (with clause allowing Buyer to reject delivery if undergauge)</span></p>
+                                                                <p><span style="font-size: 10px;">4. Quality: per PNS (with clause allowing Buyer to reject delivery if offspec) </span></p>
+                                                                <p><span style="font-size: 10px;">5. Other Terms: Per GTC </span></p>
+
+                                                        </td>
+                                                </tr>
+                                        </table>
+                                        
+                                </td>
+                                <td style="width: 50%;padding-left: 10px">
+                                        <table style="border-collapse: collapse;" class="bordered shipping-info">
+                                                <tr><td class="label" colspan="2">DELIVERY TERMS</td> </tr>
+                                                <tr><td colspan="2">
+                                                        <table class="table-sub-table">
+                                                                <tr><td>Freight Type:</td><td class="text-left">By Land<br/>Thru Isotank / Lorry Tanks</td></tr>
+                                                                <tr><td>Tender of Delivery:</td><td class="text-left">Piecemeal / Installment</td></tr>
+                                                                <tr><td>Date/Period:</td><td class="text-left">June 1 - 30, 2021</td></tr>
+                                                        </table>
+                                                </td></tr>
+                                                <tr><td class="label" colspan="2">HAULER</td> </tr>
+                                                <tr><td colspan="2">
+                                                        <table class="table-sub-table">
+                                                                <tr><td>Company Name:</td><td class="text-left">Jas Trucking / Super Soy</td></tr>
+                                                                <tr><td>Representative:</td><td class="text-left">Ethel Gador / Cleo Mabelle</td></tr>
+                                                                <tr><td>Contact No:</td><td class="text-left">0905 933 7542 / 0926 577 425</td></tr>
+                                                                <tr><td>Allowable Lead Time:</td><td class="text-left">2 days<br/>(1 day loading; 1 day unloading)</td></tr>
+                                                        </table>
+                                                </td></tr>
+                                                <tr><td class="label" colspan="2">POINT OF ORIGIN/S</td> </tr>
+                                                <tr><td colspan="2">
+                                                        <table class="table-sub-table">
+                                                                <tr><td>Company Name:</td><td class="text-left">Archemicals Corp.</td></tr>
+                                                                <tr><td>Address:</td><td class="text-left">Tagoloan, Misamis Oriental<br/>Tagoloan, Misamis Oriental</td></tr>
+                                                                <tr><td>Representative:</td><td class="text-left">Joemar Claros</td></tr>
+                                                                <tr><td>Contact No:</td><td class="text-left">0975 526 1418</td></tr>
+                                                        </table>
+                                                </td></tr>
+                                                <tr><td class="label" colspan="2">POINT OF DESTINATION/S</td> </tr>
+                                                <tr><td colspan="2">
+                                                        <table class="table-sub-table">
+                                                                <tr><td>Company Name:</td><td class="text-left">Pilipinas Shell Petroleum Corp.</td></tr>
+                                                                <tr><td>Address:</td><td class="text-left">NMIF, 291 Corrales Ext. CDO<br/>Misamis Oriental 9000</td></tr>
+                                                                <tr><td>Representative:</td><td class="text-left">Merrie Mariel Veloso</td></tr>
+                                                                <tr><td>Contact No:</td><td class="text-left">0917 672 7861</td></tr>
+                                                        </table>
+                                                </td></tr>
+                                        </table>
+                                </td>
+                        </tr>
+
+                        <tr><td colspan="2" class="table-header-info">DOCUMENTS REQUIRED</td></tr>
+                        <tr>
+                                <td colspan="2" class="bordered-cell p-no-margin data-space"> 
+                                        <p><span style="font-size: 10px;"><strong>1. Signed Commercial Sales Invoice (White Copy - Customer; Pink and Yellow Copies - Accounting)</strong></span></p>
+                                        <p><span style="font-size: 10px;"><strong>2. Signed Sales Contract between Archemicals and Customer / PO from the Customer</strong></span></p>
+                                        <p><span style="font-size: 10px;"><strong>3. If by Land, below documents are required:</strong></span></p>
+                                        <p><span style="font-size: 10px;">    a. Weighing Scales from Point of Origin and Destination</span></p>
+                                        <p><span style="font-size: 10px;">    b. Signed Certificate of Analysis</span></p>
+                                        <p><span style="font-size: 10px;">    c. Signed Delivery Receipts (White Copy - Customer; Pink and Yellow Copies - Accounting; Green Copy - Logistics)</span></p>
+                                        <p><span style="font-size: 10px;"><strong>4. If by Sea, below documents from 3rd Party Independent Surveyor are required:</strong></span></p>
+                                        <p><span style="font-size: 10px;">    a. Shore Tank Gauging Report      f. Master Statement                   k. Statement of Facts                            p. Valve Sealing Plan</span></p>
+                                        <p><span style="font-size: 10px;">    b. Ship Tank Report                         g. Last Three Cargoes Cert.       l. After Loading Tank Data                   q. Tanker Port Log</span></p>
+                                        <p><span style="font-size: 10px;">    c. Slopping Cerifictae                     h. Notice of Release                  m. Declaration of Seaworthiness          r. Marine Protest</span></p>
+                                        <p><span style="font-size: 10px;">    d. Cargo Note of Protest                  i. Notice of Readiness              n. Empty Cerificate                                  s. Declaration of Security</span></p>
+                                        <p><span style="font-size: 10px;">    e. Mates Cargo Receipt                   j. Bill of Lading                            o. Stowage Plan                                        t. Cargo Loading Plan</span></p>
+                                        <p><span style="font-size: 10px;"><strong>5. Other documents as may be required by GTC of the customer</strong></span></p>
+                                
+                                </td>
+                        </tr>
+                        <tr>
+                                <td colspan="2">
+                                        <table class="table noborder">
+                                                <tr>
+                                                        <td class="text-bold text-center">Prepared by:</td>
+                                                        <td class="text-bold text-center">Approved by:</td>
+                                                        <td class="text-bold text-center">Noted by:</td>
+                                                        <td class="text-center" rowspan="4">CC: Rommel Yabut<br/>Joemar Claros<br/>Rey Glenn Temario</td>
+                                                </tr>
+                                                <tr><td colspan="3">&nbsp;</td> </tr>
+                                                <tr><td colspan="3">&nbsp;</td> </tr>
+                                                <tr><td colspan="3">&nbsp;</td> </tr>
+                                                <tr>
+                                                        <td class="text-center">Mark Alejandro</td>
+                                                        <td class="text-center">Mariano Mc Arnold E. Lim, Jr.</td>
+                                                        <td class="text-center">Vijay Rajaindran</td>
+                                                        <td></td>
+                                                </tr>
+                                                <tr>
+                                                        <td class="text-center">Accounting Supervisor</td>
+                                                        <td class="text-center">President</td>
+                                                        <td class="text-center">Plant Manager</td>
+                                                        <td></td>
+                                                </tr>
+                                        </table>
+                                </td>
+                        </tr>
+                </table>
+        </div>
+</body>
+
+</html>

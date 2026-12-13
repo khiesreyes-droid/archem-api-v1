@@ -1,0 +1,54 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/~
+/node_modules
+/controllers/purchasing/tempattachments
+/controllers/purchasing/purchaseorders
+/controllers/purchasing/purchaseorders/attachments
+/controllers/purchasing/purchaseorders/pofiles
+/controllers/purchasing/tempcustomermsgattachments
+/controllers/purchasing/tempemailattachments
+/.pnp
+.pnp.js
+/logs
+/logs/server.log
+*logger-pino.js*
+logger.js
+
+# testing
+/coverage
+
+# redactor
+/.idea
+
+# assets
+/public/media
+/src/_metronic/_assets/js
+/src/_metronic/_assets/plugins
+/src/_metronic/_assets/sass
+
+
+# production
+/_site
+/build
+
+node_modules/
+
+# misc
+.DS_Store
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+yarn.lock
+
+README-Old.md
+logs/server.log
+logs/server.log
+logs/server.log
+logs/server.log

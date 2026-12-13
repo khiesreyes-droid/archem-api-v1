@@ -1,0 +1,39 @@
+var path = require('path');
+const dir =  path.join(__dirname, '../../..', 'controllers/payroll'); //  require('../../../controllers/payroll');
+const routeUrl = '/api/payroll';
+
+var fs = require('fs');
+
+module.exports = function(app) {
+    var glob = require('glob')
+
+    glob.sync(dir + '/**/*.js').forEach(function(file){        
+        var obj = require(file);
+        const name = path.basename(file);
+        var handler;
+        var method;
+        var url;
+        var urlprefix = obj.prefix || '';
+
+        for (var key in obj) {
+            // "reserved" exports
+            // if (~['name', 'prefix', 'engine', 'before'].indexOf(key)) continue;
+            // route exports
+            if (key === 'urlprefix') continue;
+
+            console.log(file);
+            if (key.toLowerCase().startsWith('save')) {
+                method = 'post';
+                url = '/' + file.replace(dir, '').replace(name,'') + 'name';
+            }
+            console.log(url);
+            
+
+            // setup
+            handler = obj[key];
+            url = urlprefix + url;
+            app[method](url, handler); 
+        }
+    })
+ 
+}

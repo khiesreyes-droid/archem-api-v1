@@ -1,0 +1,15 @@
+{
+  "ArchemMaintenanceModule": "v3.0.0.js",
+  "ExportMonitoringModule": "v3.0.0.js",
+  "InterPlantModule": "v3.0.0.js",
+  "ImportMonitoringModule": "v3.0.0.js",
+  "LogisticsModule": "v3.0.3.js",
+  "NonRawMatsModule": "v3.0.0.js",
+  "PurchaseContractRawMatsModule": "v3.0.2.js",
+  "RacoModule": "v3.0.0.js",
+  "SalesContractModule": "v3.0.2.js",
+  "TankSoundingModule": "v3.0.5.js",
+  "TradeSummaryModule": "v3.0.4.js",
+  "UcapModule": "v3.0.0.js",
+  "UserMaintenanceModule": "v3.0.0.js"
+}
